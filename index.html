@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look at a color, remember it, and try to make the same color. Play the daily puzzle or practice anytime.">
+  <meta name="theme-color" content="#121315">
+  <title>Huemori</title>
+  <link rel="icon" href="./favicon.ico">
+  <style>
+    :root{color-scheme:dark;--ink:#f7f8f8;--muted:#b7bdc2;--paper:#121315;--line:#373a3d;--lime:#dcfa77;--panel:#000;--raised:#1b1d20;--on-lime:#171b16;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+    *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}[hidden]{display:none!important}
+    .wrap{width:min(940px,calc(100% - 56px));margin-inline:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{width:32px;height:32px;padding:6px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--raised);transform:rotate(-7deg)}.logo i{border-radius:2px}.logo i:nth-child(1){background:#f6828a}.logo i:nth-child(2){background:#dcfa77}.logo i:nth-child(3){background:#9ea4fe}.logo i:nth-child(4){background:#fff}.streak{display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}.streak svg{color:var(--lime)}
+    .game{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 3px 0 #0006}
+    .play{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:22px;min-height:292px}.swatch{min-height:254px;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}.waiting{background-color:var(--panel);background-image:linear-gradient(#ffffff1a 1px,transparent 1px),linear-gradient(90deg,#ffffff1a 1px,transparent 1px);background-size:18px 18px}.mystery{width:86px;height:86px;border:1px dashed #77816b;border-radius:16px;background:var(--raised);display:grid;place-items:center;color:var(--lime);font:500 43px ui-monospace,monospace;transform:rotate(-8deg)}.content{padding:10px 20px 10px 0}.content h2{color:var(--ink);font-size:clamp(28px,4.4vw,43px);line-height:1;letter-spacing:-.063em;margin:0 0 12px}.content p{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 19px;max-width:34ch}.primary{display:inline-flex;align-items:center;justify-content:center;min-height:45px;border:1px solid #c7e561;border-radius:8px;background:var(--lime);color:var(--on-lime);font-size:15px;font-weight:800;padding:0 18px}.primary:hover{background:#cfee60}.primary:active{transform:translateY(1px)}.timer-row{display:flex;align-items:center;gap:12px}.timer-row progress{width:min(220px,80%);height:12px;accent-color:var(--lime)}.timer-row span{min-width:3ch;font:700 16px ui-monospace,monospace}
+    .channels{display:grid;gap:12px;margin-bottom:16px}.channel{display:grid;grid-template-columns:65px 1fr 37px;align-items:center;gap:10px;font-size:14px;font-weight:700}.channel output{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.channel input{margin:0;width:100%;min-height:22px;appearance:none;background:transparent;cursor:pointer}.channel input::-webkit-slider-runnable-track{background:var(--track);height:8px;border-radius:10px;border:1px solid #777}.channel input::-moz-range-track{background:var(--track);height:7px;border-radius:10px;border:1px solid #777}.channel input::-webkit-slider-thumb{appearance:none;background:var(--ink);border:2px solid #171b16;width:19px;height:19px;border-radius:50%;margin-top:-6px}.channel input::-moz-range-thumb{background:var(--ink);border:2px solid #171b16;width:15px;height:15px;border-radius:50%}.swatch-label{position:absolute;bottom:12px;left:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:700 13px ui-monospace,monospace}.comparison{grid-template-columns:repeat(2,minmax(0,1fr));place-items:stretch;gap:6px;padding:6px}.sample{position:relative;min-width:0;border-radius:10px}.score{display:flex;align-items:center;gap:12px;margin:0 0 10px}.score strong{font-size:clamp(42px,7vw,66px);letter-spacing:-.09em;line-height:1}.score small{font-size:17px;color:var(--muted);margin-left:4px}.tier{background:#202919;color:var(--lime);border:1px solid #536441;border-radius:7px;padding:6px 9px;font-weight:800;white-space:nowrap}.values{font:14px/1.6 ui-monospace,monospace!important;max-width:none!important}.values span{display:block}
+    .header-actions{display:flex;align-items:center;gap:9px}.help-button{display:grid;place-items:center;width:37px;height:37px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:19px;font-weight:800}.help-button:hover{border-color:var(--lime);color:var(--lime)}
+    .help-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised);color:var(--ink)}.help-dialog::backdrop{background:#000b}.help-dialog h2{margin:0 0 12px;font-size:28px;letter-spacing:-.02em}.help-dialog ol{margin:0;padding-left:23px;line-height:1.55}.help-dialog li+li{margin-top:7px}.help-dialog p{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0}.help-dialog form{margin-top:18px}
+
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    .top { background: var(--paper); }
+    .top .wrap { width: 100%; padding: 0 clamp(12px, 3vw, 42px); min-height: clamp(48px, 9dvh, 74px); }
+    .brand { display: flex; align-items: center; gap: clamp(6px, 1.2vw, 14px); min-width: 0; }
+    .logo { flex: none; width: clamp(22px, 3vw, 32px); height: clamp(22px, 3vw, 32px); padding: 5px; }
+    .brand h1 { margin: 0; font-size: clamp(16px, 3vw, 32px); letter-spacing: .025em; line-height: 1.08; }
+    .header-actions { flex: none; }
+    .streak { color: var(--ink); }
+    .streak:hover { color: var(--lime); border-color: var(--lime); }
+
+    body > main.wrap { width: 100%; margin: 0; padding: 0; min-height: 0; }
+    .game { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+    .play {
+      height: 100%; min-height: 0; min-width: 0;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      gap: clamp(14px, 4vw, 64px);
+      padding: clamp(10px, 3vmin, 36px);
+    }
+    .swatch { width: 100%; min-height: 0; border-radius: clamp(8px, 2vmin, 18px); }
+    .content { min-width: 0; align-self: center; padding: 0; width: min(100%, 420px); }
+    .content h2 { font-size: clamp(23px, 4vmin, 48px); letter-spacing: -.035em; margin-bottom: 10px; }
+    .content p { font-size: clamp(14px, 2.5vmin, 17px); margin-bottom: 14px; }
+    .game-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .secondary {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 45px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink);
+      padding: 0 14px; font-size: 14px; font-weight: 700;
+    }
+    .secondary:hover { border-color: var(--lime); }
+    .secondary:disabled { opacity: .5; cursor: default; }
+    .mystery { width: clamp(36px, 11vmin, 108px); height: clamp(36px, 11vmin, 108px); font-size: clamp(22px, 6vmin, 56px); }
+    .sample { min-height: 0; }
+    .swatch-label { white-space: nowrap; }
+    .help-dialog { overflow: hidden; }
+    .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .dialog-heading form { margin: 0; }
+
+    @media (max-width: 650px) and (orientation: portrait) {
+      .play { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+      .content { width: 100%; }
+      .streak { padding: 7px 8px; gap: 4px; font-size: 12px; }
+      .header-actions { gap: 5px; }
+      .help-button { width: 32px; height: 32px; }
+    }
+    @media (max-height: 520px) {
+      .play { gap: 10px; padding: 8px; }
+      .content h2 { margin-bottom: 6px; }
+      .content p { margin-bottom: 7px; line-height: 1.25; }
+      .channels { gap: 3px; margin-bottom: 7px; }
+      .primary, .secondary { min-height: 34px; padding-inline: 10px; }
+      .score { margin-bottom: 4px; }
+      .score strong { font-size: clamp(30px, 10dvh, 50px); }
+      .help-dialog { padding: 12px; }
+      .help-dialog h2 { margin-bottom: 6px; font-size: 22px; }
+      .help-dialog ol { line-height: 1.3; font-size: 14px; }
+      .help-dialog li + li { margin-top: 4px; }
+      .help-dialog p { margin-block: 6px; }
+      .help-dialog form { margin-top: 8px; }
+      .dialog-heading form { margin: 0; }
+    }
+    @media (max-height: 350px) {
+      .top .wrap { min-height: 40px; }
+      #mix .content > p { display: none; }
+      .values { font-size: 12px !important; }
+    }
+
+    #results .content {
+      width: 100%;
+      max-width: 56rem;
+      padding: clamp(12px, 3vmin, 36px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    #results .content h2 { font-size: clamp(27px, 5.5vmin, 68px); margin-bottom: .28em; }
+    #results .score strong { font-size: clamp(56px, 12vmin, 144px); }
+    #results .score small, #results .tier { font-size: clamp(17px, 2.9vmin, 32px); }
+    #results .values {
+      font-size: clamp(14px, 2.6vmin, 26px) !important;
+      margin-block: .55em .8em;
+      overflow-wrap: anywhere;
+    }
+    #results .game-actions button {
+      font-size: clamp(14px, 2.35vmin, 24px);
+      min-height: clamp(40px, 6.8vmin, 72px);
+    }
+    @media (max-height: 450px) {
+      #results .content { padding: 8px; }
+      #results .content h2 { font-size: clamp(21px, 5.5vmin, 34px); }
+      #results .score strong { font-size: clamp(36px, 11vmin, 64px); }
+      #results .values { line-height: 1.25 !important; }
+      #results .game-actions button { min-height: 32px; }
+    }
+
+    .streak-summary {
+      display: flex;
+      align-items: baseline;
+      gap: .5em;
+      margin: 0 0 12px;
+      color: var(--lime);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .streak-summary strong { font-size: clamp(24px, 6dvh, 44px); line-height: 1; }
+    .tier-chart { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3px, 1dvh, 8px); }
+    .tier-chart li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .tier-track { display: block; background: var(--panel); height: clamp(6px, 2dvh, 14px); border-radius: 999px; overflow: hidden; }
+    .tier-bar { display: block; height: 100%; background: var(--lime); border-radius: inherit; }
+    .tier-count { text-align: right; min-width: 2ch; font-variant-numeric: tabular-nums; }
+    #history-dialog { overflow: auto; }
+    .history-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .history-tabs button {
+      min-height: 40px; padding: 6px 12px; border: 1px solid var(--line);
+      border-radius: 8px; color: var(--ink); background: var(--paper); font-size: 14px;
+    }
+    .history-tabs button[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    #practice-history-panel .tier-bar { background: #a8c8ff; }
+    #history-dialog .history-caption { margin: 0 0 10px; }
+    @media (max-height: 300px) {
+      #history-dialog .streak-summary, #history-dialog .history-caption { margin-bottom: 4px; }
+      .tier-chart { gap: 2px; font-size: 13px; }
+    }
+    .input-mode { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+    .input-mode select, #hex-guess {
+      color: var(--ink); background: var(--raised); border: 1px solid var(--line);
+      border-radius: 6px; padding: 4px 8px; font: inherit;
+    }
+    .input-mode select:focus-visible, #hex-guess:focus-visible, #picker-plane:focus-visible, #picker-hue:focus-visible {
+      outline: 2px solid var(--lime); outline-offset: 2px;
+    }
+    #mix fieldset { min-width: 0; padding: 0; border: 0; margin-inline: 0; }
+    #hsl-inputs .channel { grid-template-columns: 77px minmax(0,1fr) 49px; }
+    #hue { --track: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red); }
+    #saturation { --track: linear-gradient(90deg, #888, #dcfa77); }
+    #lightness { --track: linear-gradient(90deg, #000, #fff); }
+    .single-input { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; }
+    #hex-guess { width: 8rem; font-family: ui-monospace, monospace; }
+    #picker-inputs { display: grid; gap: 5px; width: min(100%, 360px); margin-bottom: 12px; }
+    #picker-plane {
+      --picker-hue: 0;
+      display: block;
+      position: relative;
+      width: 100%;
+      height: clamp(76px, 22dvh, 175px);
+      padding: 0;
+      touch-action: none;
+      cursor: crosshair;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(transparent, black), linear-gradient(90deg, white, transparent), hsl(var(--picker-hue) 100% 50%);
+    }
+    .picker-marker {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px black;
+      left: clamp(7px, var(--picker-x), calc(100% - 7px));
+      top: clamp(7px, var(--picker-y), calc(100% - 7px));
+      transform: translate(-50%, -50%);
+    }
+    #picker-inputs .channel { grid-template-columns: 2.5rem minmax(0, 1fr) 3rem; }
+    #picker-hue { --track: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    @media (max-height: 400px) {
+      #picker-plane { height: clamp(48px, 20dvh, 80px); }
+      #picker-inputs { margin-bottom: 6px; }
+    }
+    @media (max-height: 350px) {
+      .input-mode { margin-bottom: 4px; }
+      .input-mode select { padding-block: 1px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Huemori</h1></div>
+    <div class="header-actions">
+    <button type="button" class="streak" id="history-button" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-3-6 0 3-1 4-2 4 1-5-2-9-4-11 0 5-1 7-3 9a7 7 0 0 0 5 11Z"/><path d="M12 22a3 3 0 0 0 3-3c0-1-1-2-2-3 0 1 0 2-1 2-1-1-1-2-1-3-1 1-2 3-2 4a3 3 0 0 0 3 3Z"/></svg><span id="streak">0-day streak</span></button>
+      <button type="button" class="help-button" id="help-button" aria-label="How to play" aria-haspopup="dialog">?</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="game" aria-label="Color memory game">
+      <div class="play" id="ready">
+        <div class="swatch waiting" aria-hidden="true"><div class="mystery">?</div></div>
+        <div class="content">
+          <h2 id="ready-title" tabindex="-1">Daily puzzle</h2>
+          <p id="daily-date"></p>
+          <div class="game-actions">
+            <button type="button" class="primary" id="daily-start">Play daily puzzle</button>
+            <button type="button" class="secondary" id="practice-start">Play practice</button>
+          </div>
+        </div>
+      </div>
+      <div class="play" id="memorize" hidden>
+        <div class="swatch" id="target-preview" role="img" aria-label="Color to memorize"></div>
+        <div class="content"><h2 tabindex="-1" id="memorize-title">Look at the color</h2><p>You have 5 seconds!</p><div class="timer-row"><progress id="timer" max="5000" value="5000" aria-label="Time left to look"></progress><span id="seconds" aria-hidden="true">5s</span></div></div>
+      </div>
+      <form class="play" id="mix" hidden>
+        <div class="swatch" id="guess-preview"><span class="swatch-label" id="guess-label"></span></div>
+        <div class="content"><h2 tabindex="-1" id="mix-title">Make the same color</h2><p>Try to match the color you saw.</p>
+          <div class="input-mode"><label for="input-mode">Color input</label><select id="input-mode">
+            <option value="rgb">RGB sliders</option><option value="hsl">HSL sliders</option>
+            <option value="hex">Hex code</option><option value="picker">Color picker</option>
+          </select></div>
+          <fieldset class="channels" id="rgb-inputs" aria-label="RGB channels">
+            <div class="channel"><label for="red">Red</label><input type="range" id="red" min="0" max="255" value="128"><output for="red" id="red-value">128</output></div>
+            <div class="channel"><label for="green">Green</label><input type="range" id="green" min="0" max="255" value="128"><output for="green" id="green-value">128</output></div>
+            <div class="channel"><label for="blue">Blue</label><input type="range" id="blue" min="0" max="255" value="128"><output for="blue" id="blue-value">128</output></div>
+          </fieldset>
+          <fieldset class="channels" id="hsl-inputs" aria-label="HSL channels" hidden disabled>
+            <div class="channel"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="360" step=".1" value="0"><output for="hue" id="hue-value">0�</output></div>
+            <div class="channel"><label for="saturation">Saturation</label><input type="range" id="saturation" min="0" max="100" step=".1" value="0"><output for="saturation" id="saturation-value">0%</output></div>
+            <div class="channel"><label for="lightness">Lightness</label><input type="range" id="lightness" min="0" max="100" step=".1" value="50.2"><output for="lightness" id="lightness-value">50.2%</output></div>
+          </fieldset>
+          <fieldset class="single-input" id="hex-inputs" hidden disabled>
+            <label for="hex-guess">Hex color</label><input type="text" id="hex-guess" value="#808080" maxlength="7" pattern="#?[0-9a-fA-F]{6}" title="Enter six hexadecimal digits, with an optional #." autocapitalize="off" spellcheck="false" required>
+          </fieldset>
+          <fieldset id="picker-inputs" aria-label="Color picker" hidden disabled>
+            <button type="button" id="picker-plane" aria-label="Saturation and brightness" aria-describedby="picker-keys">
+              <span class="picker-marker" aria-hidden="true"></span>
+            </button>
+            <span class="sr-only" id="picker-keys">Left and Right adjust saturation. Up and Down adjust brightness.</span>
+            <div class="channel"><label for="picker-hue">Hue</label><input type="range" id="picker-hue" min="0" max="360" step=".1" value="0"><output for="picker-hue" id="picker-hue-value">0�</output></div>
+          </fieldset>
+          <button type="submit" class="primary">Submit guess</button>
+        </div>
+      </form>
+      <div class="play" id="results" hidden>
+        <div class="swatch comparison"><div class="sample" id="actual-result"><span class="swatch-label">Target</span></div><div class="sample" id="guess-result"><span class="swatch-label">Your guess</span></div></div>
+        <div class="content"><h2 tabindex="-1" id="result-title">Your result</h2><div class="score"><div><strong id="points"></strong><small>/ 100</small></div><span class="tier" id="tier"></span></div><p class="values"><span id="actual-values"></span><span id="guess-values"></span></p><div class="game-actions"><button type="button" class="primary" id="again">Play practice</button><button type="button" class="secondary" id="back">Back to modes</button></div></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Look at the color. You have 5 seconds!</li>
+      <li>When it goes away, try to make the same color.</li>
+      <li>Tap <strong>Submit guess</strong> to see how close you got.</li>
+    </ol>
+    <p><strong>Daily puzzle.</strong> Everyone gets the same color. You get one try each day. Play every day to keep your streak going.</p>
+    <p><strong>Practice.</strong> Play as many times as you like.</p>
+    <p id="storage-note">This browser saves your scores and streak.</p>
+    <form method="dialog"><button class="primary" autofocus>Got it</button></form>
+  </dialog>
+  <dialog class="help-dialog" id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-heading">
+      <div><div class="streak-summary"><strong id="history-streak">0</strong><span id="history-streak-label">days in current streak</span></div><h2 id="history-title">Past scores</h2></div>
+      <form method="dialog"><button class="help-button" aria-label="Close past scores" autofocus>&times;</button></form>
+    </div>
+    <div class="history-tabs" role="tablist" aria-label="Score history">
+      <button type="button" id="daily-history-tab" role="tab" aria-selected="true" aria-controls="daily-history-panel">Daily challenge</button>
+      <button type="button" id="practice-history-tab" role="tab" aria-selected="false" aria-controls="practice-history-panel" tabindex="-1">Practice</button>
+    </div>
+    <section id="daily-history-panel" role="tabpanel" aria-labelledby="daily-history-tab">
+      <p class="history-caption">Completed daily challenges by tier</p>
+      <ul class="tier-chart" id="daily-tier-chart" aria-label="Daily challenge tier counts"></ul>
+    </section>
+    <section id="practice-history-panel" role="tabpanel" aria-labelledby="practice-history-tab" hidden>
+      <p class="history-caption">Completed practice rounds by tier</p>
+      <ul class="tier-chart" id="practice-tier-chart" aria-label="Practice tier counts"></ul>
+    </section>
+  </dialog>
+  <script>
+    'use strict';
+
+    const byId = (id) => document.getElementById(id);
+    const channels = ['red', 'green', 'blue'];
+    const stages = ['ready', 'memorize', 'mix', 'results'];
+    const helpSeenKey = 'chroma-recall:help-seen:v1';
+    const scoresKey = 'chroma-recall:rounds:v1';
+    const dayMs = 86400000;
+    const revealMs = 5000;
+    const tiers = [[95, 'S'], [85, 'A'], [75, 'B'], [65, 'C'], [55, 'D'], [0, 'F']];
+    const distanceScores = [[0, 100], [3, 96], [7, 88], [10, 72], [14, 57], [22, 25], [32, 0]];
+
+    function tierFor(score) {
+      return tiers.find(([minimum]) => score >= minimum)[1];
+    }
+
+    function oklab(color) {
+      // Bj�rn Ottosson's linear sRGB to OKLab transform.
+      const [r, g, b] = color.map(byte => {
+        const channel = byte / 255;
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      });
+      const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b);
+      const m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b);
+      const s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+      return [
+        .2104542553*l + .7936177850*m - .0040720468*s,
+        1.9779984951*l - 2.4285922050*m + .4505937099*s,
+        .0259040371*l + .7827717662*m - .8086757660*s,
+      ];
+    }
+
+    function hueDifference(first, second) {
+      const difference = Math.abs(Math.atan2(first[2], first[1]) - Math.atan2(second[2], second[1])) * 180 / Math.PI;
+      return Math.min(difference, 360 - difference);
+    }
+
+    function comparison(first, second) {
+      const firstChroma = Math.hypot(first[1], first[2]);
+      const secondChroma = Math.hypot(second[1], second[2]);
+      const lowChroma = Math.min(firstChroma, secondChroma);
+      const highChroma = Math.max(firstChroma, secondChroma);
+      const hueGap = hueDifference(first, second);
+      const lightnessGap = Math.abs(first[0] - second[0]) * 100;
+      const colorGap = Math.hypot(first[1] - second[1], first[2] - second[2]) * 100;
+
+      // Give shade differences partial credit when both colors clearly share a hue.
+      const affinity = Math.max(0, 1 - hueGap / 12) * Math.max(0, Math.min(1, (lowChroma - .035) / .025));
+      const shadeDifference = Math.max(0, lightnessGap - 7) * affinity;
+      const distance = Math.hypot(lightnessGap - .9 * shadeDifference, colorGap * (1 - .45 * affinity));
+
+      let limit = 100;
+      if (lowChroma < .025 && highChroma >= .06) limit = 39;
+      else if (lowChroma >= .035) {
+        if (hueGap > 55) limit = 44;
+        else if (hueGap > 25) limit = 64;
+        else if (hueGap > 12) limit = 84;
+      }
+      return {distance, limit};
+    }
+
+    function scoreGuess(guess, answer) {
+      const {distance, limit} = comparison(oklab(guess), oklab(answer));
+      const upper = distanceScores.findIndex(([gap]) => gap > distance);
+      let points = 0;
+      if (upper !== -1) {
+        const [nearDistance, nearScore] = distanceScores[upper - 1];
+        const [farDistance, farScore] = distanceScores[upper];
+        const fraction = (distance - nearDistance) / (farDistance - nearDistance);
+        points = nearScore + fraction * (farScore - nearScore);
+      }
+      const score = Math.min(Math.round(points), limit);
+      return {score, tier: tierFor(score), distance};
+    }
+    const dateFormat = new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeZone: 'UTC'});
+    let stage = 'ready';
+    let round;
+    let scores = {daily: {}, practice: []};
+    let storageAvailable = true;
+
+    function utcDay() {
+      return Math.floor(Date.now() / dayMs);
+    }
+
+    function dailyColor(day) {
+      // Keep this seed and hash stable so every device gets the same puzzle.
+      const date = new Date(day * dayMs).toISOString().slice(0, 10);
+      let hash = 2166136261;
+      for (const char of 'chroma-recall/daily/v1/' + date) {
+        hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+      }
+      hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+      hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+      hash ^= hash >>> 16;
+      return [(hash >>> 16) & 255, (hash >>> 8) & 255, hash & 255];
+    }
+
+    function markStorageUnavailable() {
+      storageAvailable = false;
+      byId('storage-note').textContent = 'Browser storage is unavailable. Scores last for this tab.';
+    }
+
+    function readScores() {
+      if (!storageAvailable) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(scoresKey));
+        scores = {daily: saved?.daily ?? {}, practice: saved?.practice ?? []};
+      } catch {
+        markStorageUnavailable();
+      }
+    }
+
+    function saveScores() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(scoresKey, JSON.stringify(scores));
+      } catch {
+        markStorageUnavailable();
+      }
+    }
+
+    function withScores(action) {
+      const update = () => {
+        readScores();
+        action();
+      };
+      if (navigator.locks) void navigator.locks.request(scoresKey, update);
+      else update();
+    }
+
+    function showStreak(day) {
+      let count = 0;
+      if (!scores.daily[day]?.result) day--;
+      while (scores.daily[day]?.result) {
+        count++;
+        day--;
+      }
+      byId('streak').textContent = `${count}-day streak`;
+      byId('history-streak').textContent = count;
+      byId('history-streak-label').textContent = count === 1 ? 'day in current streak' : 'days in current streak';
+      byId('history-button').setAttribute('aria-label', `${count}-day streak. View past scores`);
+      return count;
+    }
+
+    function refresh() {
+      readScores();
+      const day = utcDay();
+      const daily = scores.daily[day];
+      byId('daily-date').textContent = `${dateFormat.format(day * dayMs)} � UTC`;
+      byId('daily-start').textContent = daily?.result ? 'View daily result' : daily ? 'Resume daily puzzle' : 'Play daily puzzle';
+      const count = showStreak(day);
+      if (byId('history-dialog').open) renderHistory();
+      return count;
+    }
+
+    function showStage(next, titleId) {
+      stage = next;
+      for (const name of stages) byId(name).hidden = name !== next;
+      byId(titleId).focus();
+    }
+
+    function rgb(values) {
+      return `rgb(${values.join(', ')})`;
+    }
+
+    const inputModeKey = 'chroma-recall:input-mode:v1';
+    const hslChannels = ['hue', 'saturation', 'lightness'];
+    let guessColor = [128, 128, 128];
+    let pickerSaturation = 0;
+    let pickerBrightness = 128 / 255;
+    const pickerPlane = byId('picker-plane');
+    const pickerHue = byId('picker-hue');
+
+    function toHex(values) {
+      return '#' + values.map(value => value.toString(16).padStart(2, '0')).join('');
+    }
+
+    function fromHex(value) {
+      return value.slice(1).match(/../g).map(byte => parseInt(byte, 16));
+    }
+
+    function rgbToHsl(color) {
+      const [red, green, blue] = color.map(value => value / 255);
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const delta = max - min;
+      const lightness = (max + min) / 2;
+      if (delta === 0) return [0, 0, lightness * 100];
+      const saturation = delta / (1 - Math.abs(2 * lightness - 1));
+      const hue = max === red ? (green - blue) / delta
+        : max === green ? (blue - red) / delta + 2 : (red - green) / delta + 4;
+      return [(hue * 60 + 360) % 360, saturation * 100, lightness * 100];
+    }
+
+    function hslToRgb([hue, saturation, lightness]) {
+      const s = saturation / 100;
+      const l = lightness / 100;
+      const chroma = s * Math.min(l, 1 - l);
+      return [0, 8, 4].map(offset => {
+        const k = (offset + hue / 30) % 12;
+        return Math.round(255 * (l - chroma * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+      });
+    }
+
+    function updateGuess() {
+      byId('guess-preview').style.backgroundColor = rgb(guessColor);
+      byId('guess-label').textContent = rgb(guessColor);
+    }
+
+    function syncInputMode() {
+      const hex = toHex(guessColor);
+      byId('hex-guess').value = hex.toUpperCase();
+      const hsl = rgbToHsl(guessColor);
+      const brightest = Math.max(...guessColor);
+      pickerBrightness = brightest / 255;
+      pickerSaturation = brightest === 0 ? 0 : (brightest - Math.min(...guessColor)) / brightest;
+      pickerHue.value = hsl[0].toFixed(1);
+      renderPicker();
+      hslChannels.forEach((channel, index) => {
+        byId(channel).value = hsl[index].toFixed(1);
+        byId(`${channel}-value`).value = hslLabel(channel, byId(channel).valueAsNumber);
+      });
+      channels.forEach((channel, index) => {
+        byId(channel).value = guessColor[index];
+      });
+      updateRgbTracks();
+      updateGuess();
+    }
+
+    function updateRgbTracks() {
+      channels.forEach((channel, index) => {
+        byId(`${channel}-value`).value = guessColor[index];
+        const low = [...guessColor];
+        const high = [...guessColor];
+        low[index] = 0;
+        high[index] = 255;
+        byId(channel).style.setProperty('--track', `linear-gradient(90deg, ${rgb(low)}, ${rgb(high)})`);
+      });
+    }
+
+    function hslLabel(channel, value) {
+      return `${value.toFixed(1).replace(/\.0$/, '')}${channel === 'hue' ? '�' : '%'}`;
+    }
+
+    function setInputMode(mode) {
+      byId('input-mode').value = mode;
+      for (const panel of ['rgb', 'hsl', 'hex', 'picker']) {
+        const group = byId(panel + '-inputs');
+        group.hidden = panel !== mode;
+        group.disabled = panel !== mode;
+      }
+      syncInputMode();
+    }
+
+    function startMix() {
+      byId('target-preview').style.backgroundColor = '';
+      guessColor = [128, 128, 128];
+      syncInputMode();
+      showStage('mix', 'mix-title');
+    }
+
+    function reveal() {
+      byId('target-preview').style.backgroundColor = rgb(round.target);
+      byId('timer').value = revealMs;
+      byId('seconds').textContent = '5s';
+      showStage('memorize', 'memorize-title');
+      const deadline = performance.now() + revealMs;
+
+      function tick() {
+        const remaining = Math.max(0, deadline - performance.now());
+        byId('timer').value = remaining;
+        const seconds = `${Math.ceil(remaining / 1000)}s`;
+        if (byId('seconds').textContent !== seconds) byId('seconds').textContent = seconds;
+        if (remaining > 0) requestAnimationFrame(tick);
+        else startMix();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function startDaily() {
+      withScores(() => {
+        if (stage !== 'ready') return;
+        const day = utcDay();
+        const saved = scores.daily[day];
+        round = {mode: 'daily', day, target: dailyColor(day)};
+        if (saved?.result) {
+          showResult(saved.result);
+        } else if (saved) {
+          startMix();
+        } else {
+          scores.daily[day] = {started: true};
+          saveScores();
+          reveal();
+        }
+      });
+    }
+
+    function startPractice() {
+      if (stage !== 'ready' && stage !== 'results') return;
+      round = {mode: 'practice', target: Array.from(crypto.getRandomValues(new Uint8Array(3)))};
+      reveal();
+    }
+
+    function displayScore(result, target) {
+      return target && result.guess ? scoreGuess(result.guess, target).score : result.score;
+    }
+
+    function showResult(result) {
+      const score = displayScore(result, round.target);
+      const actual = rgb(round.target);
+      const guessed = rgb(result.guess);
+      byId('actual-result').style.backgroundColor = actual;
+      byId('guess-result').style.backgroundColor = guessed;
+      byId('actual-values').textContent = `Target: ${actual}`;
+      byId('guess-values').textContent = `Your guess: ${guessed}`;
+      byId('points').textContent = score;
+      byId('tier').textContent = `Tier ${tierFor(score)}`;
+      byId('result-title').textContent = round.mode === 'daily' ? 'Daily result' : 'Practice result';
+      byId('again').textContent = round.mode === 'daily' ? 'Play practice' : 'Practice again';
+      showStage('results', 'result-title');
+    }
+
+    function submitGuess(event) {
+      event.preventDefault();
+      if (stage !== 'mix') return;
+      const attempt = round;
+      const guess = [...guessColor];
+      withScores(() => {
+        if (stage !== 'mix' || round !== attempt) return;
+        const result = {...scoreGuess(guess, round.target), guess, target: round.target, time: Date.now()};
+        if (round.mode === 'daily') {
+          const existing = scores.daily[round.day]?.result;
+          if (existing) {
+            showResult(existing);
+            return;
+          }
+          scores.daily[round.day] = {result};
+        } else {
+          scores.practice.push(result);
+        }
+        saveScores();
+        refresh();
+        showResult(result);
+      });
+    }
+
+    function renderHistory() {
+      const dailyScores = [];
+      for (const [day, entry] of Object.entries(scores.daily)) {
+        if (entry.result) dailyScores.push(displayScore(entry.result, dailyColor(Number(day))));
+      }
+      renderTierChart(byId('daily-tier-chart'), dailyScores);
+      renderTierChart(byId('practice-tier-chart'), scores.practice.map(result => displayScore(result, result.target)));
+    }
+
+    function renderTierChart(chart, points) {
+      const counts = Object.fromEntries(tiers.map(([, tier]) => [tier, 0]));
+      for (const score of points) counts[tierFor(score)]++;
+
+      const maxCount = Math.max(1, ...Object.values(counts));
+      const rows = tiers.map(([, tier]) => {
+        const count = counts[tier];
+        const row = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = tier;
+        const track = document.createElement('span');
+        track.className = 'tier-track';
+        track.setAttribute('aria-hidden', 'true');
+        const bar = document.createElement('span');
+        bar.className = 'tier-bar';
+        bar.style.width = `${100 * count / maxCount}%`;
+        track.append(bar);
+        const value = document.createElement('span');
+        value.className = 'tier-count';
+        value.textContent = count;
+        row.append(label, track, value);
+        return row;
+      });
+      chart.replaceChildren(...rows);
+    }
+
+    byId('daily-start').addEventListener('click', startDaily);
+    byId('practice-start').addEventListener('click', startPractice);
+    byId('again').addEventListener('click', startPractice);
+    byId('back').addEventListener('click', () => {
+      refresh();
+      showStage('ready', 'ready-title');
+    });
+    const modeControl = byId('input-mode');
+    try {
+      const savedMode = localStorage.getItem(inputModeKey);
+      if ([...modeControl.options].some(option => option.value === savedMode)) modeControl.value = savedMode;
+    } catch { /* The mode can still be changed during play. */ }
+    setInputMode(modeControl.value);
+    modeControl.addEventListener('change', () => {
+      setInputMode(modeControl.value);
+      try { localStorage.setItem(inputModeKey, modeControl.value); }
+      catch { /* The current selection still works. */ }
+    });
+    byId('rgb-inputs').addEventListener('input', () => {
+      guessColor = channels.map(channel => byId(channel).valueAsNumber);
+      updateRgbTracks();
+      updateGuess();
+    });
+    byId('hsl-inputs').addEventListener('input', () => {
+      const values = hslChannels.map(channel => byId(channel).valueAsNumber);
+      guessColor = hslToRgb(values);
+      hslChannels.forEach((channel, index) => {
+        byId(`${channel}-value`).value = hslLabel(channel, values[index]);
+      });
+      updateGuess();
+    });
+    byId('hex-guess').addEventListener('input', event => {
+      if (!event.target.validity.valid) return;
+      const value = event.target.value;
+      guessColor = fromHex(value.startsWith('#') ? value : '#' + value);
+      updateGuess();
+    });
+    function renderPicker() {
+      const hue = pickerHue.valueAsNumber;
+      pickerPlane.style.setProperty('--picker-hue', hue);
+      pickerPlane.style.setProperty('--picker-x', `${pickerSaturation * 100}%`);
+      pickerPlane.style.setProperty('--picker-y', `${(1 - pickerBrightness) * 100}%`);
+      pickerPlane.setAttribute('aria-label', `Saturation ${Math.round(pickerSaturation * 100)}%, brightness ${Math.round(pickerBrightness * 100)}%`);
+      byId('picker-hue-value').value = `${hue}�`;
+    }
+
+    function applyPicker() {
+      const lightness = pickerBrightness * (1 - pickerSaturation / 2);
+      const saturation = (lightness === 0 || lightness === 1) ? 0
+        : (pickerBrightness - lightness) / Math.min(lightness, 1 - lightness);
+      guessColor = hslToRgb([pickerHue.valueAsNumber, saturation * 100, lightness * 100]);
+      renderPicker();
+      updateGuess();
+    }
+
+    function clampUnit(value) {
+      return Math.min(1, Math.max(0, value));
+    }
+
+    function pickAtPointer(event) {
+      const bounds = pickerPlane.getBoundingClientRect();
+      pickerSaturation = clampUnit((event.clientX - bounds.left) / bounds.width);
+      pickerBrightness = 1 - clampUnit((event.clientY - bounds.top) / bounds.height);
+      applyPicker();
+    }
+
+    pickerPlane.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      pickerPlane.setPointerCapture(event.pointerId);
+      pickAtPointer(event);
+    });
+    pickerPlane.addEventListener('pointermove', event => {
+      if (pickerPlane.hasPointerCapture(event.pointerId)) pickAtPointer(event);
+    });
+    pickerPlane.addEventListener('keydown', event => {
+      const step = event.shiftKey ? .1 : .01;
+      switch (event.key) {
+        case 'ArrowLeft': pickerSaturation = clampUnit(pickerSaturation - step); break;
+        case 'ArrowRight': pickerSaturation = clampUnit(pickerSaturation + step); break;
+        case 'ArrowUp': pickerBrightness = clampUnit(pickerBrightness + step); break;
+        case 'ArrowDown': pickerBrightness = clampUnit(pickerBrightness - step); break;
+        default: return;
+      }
+      event.preventDefault();
+      applyPicker();
+    });
+    pickerHue.addEventListener('input', () => {
+      applyPicker();
+    });
+    byId('mix').addEventListener('submit', submitGuess);
+    const historyTabs = [byId('daily-history-tab'), byId('practice-history-tab')];
+
+    function selectHistoryTab(selected) {
+      for (const tab of historyTabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        byId(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+
+    for (const [index, tab] of historyTabs.entries()) {
+      tab.addEventListener('click', () => selectHistoryTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        switch (event.key) {
+          case 'ArrowLeft':
+          case 'ArrowRight': next = historyTabs[1 - index]; break;
+          case 'Home': next = historyTabs[0]; break;
+          case 'End': next = historyTabs[1]; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectHistoryTab(next);
+        next.focus();
+      });
+    }
+
+    byId('history-button').addEventListener('click', () => {
+      refresh();
+      selectHistoryTab(historyTabs[0]);
+      renderHistory();
+      byId('history-dialog').showModal();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === scoresKey || event.key === null) refresh();
+    });
+    window.addEventListener('focus', refresh);
+    let displayedDay = utcDay();
+    setInterval(() => {
+      const day = utcDay();
+      if (day !== displayedDay) {
+        displayedDay = day;
+        refresh();
+      }
+    }, 1000);
+
+    const helpDialog = byId('help-dialog');
+    byId('help-button').addEventListener('click', () => helpDialog.showModal());
+
+    function showFirstVisitHelp(streak) {
+      if (streak > 0) return;
+      try {
+        if (localStorage.getItem(helpSeenKey)) return;
+        localStorage.setItem(helpSeenKey, '1');
+      } catch {
+        // The dialog can still open if storage is disabled.
+      }
+      helpDialog.showModal();
+    }
+
+    showFirstVisitHelp(refresh());
+  </script>
+</body>
+</html>
