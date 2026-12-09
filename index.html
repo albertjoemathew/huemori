@@ -194,6 +194,25 @@
       .input-mode { margin-bottom: 4px; }
       .input-mode select { padding-block: 1px; }
     }
+    #share-dialog { overflow: auto; }
+    #share-message {
+      display: block;
+      width: 100%;
+      resize: none;
+      overflow: hidden;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+    }
+    #share-message:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    #share-status { min-height: 1.5em; margin: 6px 0 0; }
+    @media (max-height: 400px) {
+      #share-message { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -234,7 +253,7 @@
             <div class="channel"><label for="blue">Blue</label><input type="range" id="blue" min="0" max="255" value="128"><output for="blue" id="blue-value">128</output></div>
           </fieldset>
           <fieldset class="channels" id="hsl-inputs" aria-label="HSL channels" hidden disabled>
-            <div class="channel"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="360" step=".1" value="0"><output for="hue" id="hue-value">0�</output></div>
+            <div class="channel"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="360" step=".1" value="0"><output for="hue" id="hue-value">0°</output></div>
             <div class="channel"><label for="saturation">Saturation</label><input type="range" id="saturation" min="0" max="100" step=".1" value="0"><output for="saturation" id="saturation-value">0%</output></div>
             <div class="channel"><label for="lightness">Lightness</label><input type="range" id="lightness" min="0" max="100" step=".1" value="50.2"><output for="lightness" id="lightness-value">50.2%</output></div>
           </fieldset>
@@ -246,14 +265,14 @@
               <span class="picker-marker" aria-hidden="true"></span>
             </button>
             <span class="sr-only" id="picker-keys">Left and Right adjust saturation. Up and Down adjust brightness.</span>
-            <div class="channel"><label for="picker-hue">Hue</label><input type="range" id="picker-hue" min="0" max="360" step=".1" value="0"><output for="picker-hue" id="picker-hue-value">0�</output></div>
+            <div class="channel"><label for="picker-hue">Hue</label><input type="range" id="picker-hue" min="0" max="360" step=".1" value="0"><output for="picker-hue" id="picker-hue-value">0°</output></div>
           </fieldset>
           <button type="submit" class="primary">Submit guess</button>
         </div>
       </form>
       <div class="play" id="results" hidden>
         <div class="swatch comparison"><div class="sample" id="actual-result"><span class="swatch-label">Target</span></div><div class="sample" id="guess-result"><span class="swatch-label">Your guess</span></div></div>
-        <div class="content"><h2 tabindex="-1" id="result-title">Your result</h2><div class="score"><div><strong id="points"></strong><small>/ 100</small></div><span class="tier" id="tier"></span></div><p class="values"><span id="actual-values"></span><span id="guess-values"></span></p><div class="game-actions"><button type="button" class="primary" id="again">Play practice</button><button type="button" class="secondary" id="back">Back to modes</button></div></div>
+        <div class="content"><h2 tabindex="-1" id="result-title">Your result</h2><div class="score"><div><strong id="points"></strong><small>/ 100</small></div><span class="tier" id="tier"></span></div><p class="values"><span id="actual-values"></span><span id="guess-values"></span></p><div class="game-actions"><button type="button" class="primary" id="again">Play practice</button><button type="button" class="secondary" id="share-result" hidden>Share result</button><button type="button" class="secondary" id="back">Back to modes</button></div></div>
       </div>
     </section>
   </main>
@@ -287,6 +306,18 @@
       <ul class="tier-chart" id="practice-tier-chart" aria-label="Practice tier counts"></ul>
     </section>
   </dialog>
+  <dialog class="help-dialog" id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading">
+      <h2 id="share-title">Share your daily result</h2>
+      <form method="dialog"><button class="help-button" aria-label="Close share result">&times;</button></form>
+    </div>
+    <textarea id="share-message" aria-label="Message to share" rows="7" readonly></textarea>
+    <div class="game-actions">
+      <button type="button" class="primary" id="native-share" hidden>Share to an app</button>
+      <button type="button" class="secondary" id="copy-share" autofocus>Copy message</button>
+    </div>
+    <p id="share-status" role="status"></p>
+  </dialog>
   <script>
     'use strict';
 
@@ -305,7 +336,7 @@
     }
 
     function oklab(color) {
-      // Bj�rn Ottosson's linear sRGB to OKLab transform.
+      // Björn Ottosson's linear sRGB to OKLab transform.
       const [r, g, b] = color.map(byte => {
         const channel = byte / 255;
         return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
@@ -436,7 +467,7 @@
       readScores();
       const day = utcDay();
       const daily = scores.daily[day];
-      byId('daily-date').textContent = `${dateFormat.format(day * dayMs)} � UTC`;
+      byId('daily-date').textContent = `${dateFormat.format(day * dayMs)} · UTC`;
       byId('daily-start').textContent = daily?.result ? 'View daily result' : daily ? 'Resume daily puzzle' : 'Play daily puzzle';
       const count = showStreak(day);
       if (byId('history-dialog').open) renderHistory();
@@ -529,7 +560,7 @@
     }
 
     function hslLabel(channel, value) {
-      return `${value.toFixed(1).replace(/\.0$/, '')}${channel === 'hue' ? '�' : '%'}`;
+      return `${value.toFixed(1).replace(/\.0$/, '')}${channel === 'hue' ? '°' : '%'}`;
     }
 
     function setInputMode(mode) {
@@ -596,6 +627,11 @@
       return target && result.guess ? scoreGuess(result.guess, target).score : result.score;
     }
 
+    function dailyShareMessage(day, score) {
+      const date = dateFormat.format(day * dayMs);
+      return `Check out my Huemori score! 🎨\n\nDaily puzzle: ${date}\nI scored ${score}/100 (Tier ${tierFor(score)})\n\nCan you get closer?\nhttps://huemori.quaintnorth1.chatgpt.site/`;
+    }
+
     function showResult(result) {
       const score = displayScore(result, round.target);
       const actual = rgb(round.target);
@@ -608,6 +644,9 @@
       byId('tier').textContent = `Tier ${tierFor(score)}`;
       byId('result-title').textContent = round.mode === 'daily' ? 'Daily result' : 'Practice result';
       byId('again').textContent = round.mode === 'daily' ? 'Play practice' : 'Practice again';
+      const isDaily = round.mode === 'daily';
+      byId('share-result').hidden = !isDaily;
+      byId('share-message').value = isDaily ? dailyShareMessage(round.day, score) : '';
       showStage('results', 'result-title');
     }
 
@@ -677,6 +716,49 @@
       refresh();
       showStage('ready', 'ready-title');
     });
+    const shareDialog = byId('share-dialog');
+    const shareMessage = byId('share-message');
+    const shareStatus = byId('share-status');
+    const nativeShare = byId('native-share');
+
+    function fitShareMessage() {
+      if (!shareDialog.open) return;
+      shareMessage.style.height = 'auto';
+      const borderHeight = shareMessage.offsetHeight - shareMessage.clientHeight;
+      shareMessage.style.height = `${shareMessage.scrollHeight + borderHeight}px`;
+    }
+
+    window.addEventListener('resize', fitShareMessage);
+
+    byId('share-result').addEventListener('click', () => {
+      if (stage !== 'results' || round.mode !== 'daily') return;
+      const data = {text: shareMessage.value};
+      nativeShare.hidden = typeof navigator.share !== 'function'
+        || (typeof navigator.canShare === 'function' && !navigator.canShare(data));
+      shareStatus.textContent = '';
+      shareDialog.showModal();
+      fitShareMessage();
+    });
+
+    nativeShare.addEventListener('click', async () => {
+      try {
+        await navigator.share({text: shareMessage.value});
+      } catch (error) {
+        if (error.name !== 'AbortError') shareStatus.textContent = 'Could not open sharing. You can copy the message instead.';
+      }
+    });
+
+    byId('copy-share').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareMessage.value);
+        shareStatus.textContent = 'Copied.';
+      } catch {
+        shareMessage.focus();
+        shareMessage.select();
+        shareStatus.textContent = 'Copy the selected text, then paste it into your app.';
+      }
+    });
+
     const modeControl = byId('input-mode');
     try {
       const savedMode = localStorage.getItem(inputModeKey);
@@ -713,7 +795,7 @@
       pickerPlane.style.setProperty('--picker-x', `${pickerSaturation * 100}%`);
       pickerPlane.style.setProperty('--picker-y', `${(1 - pickerBrightness) * 100}%`);
       pickerPlane.setAttribute('aria-label', `Saturation ${Math.round(pickerSaturation * 100)}%, brightness ${Math.round(pickerBrightness * 100)}%`);
-      byId('picker-hue-value').value = `${hue}�`;
+      byId('picker-hue-value').value = `${hue}°`;
     }
 
     function applyPicker() {
