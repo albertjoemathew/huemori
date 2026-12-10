@@ -1237,7 +1237,7 @@
 
     function stampImpact(tier) {
       if (!resultPanel.classList.contains('revealing') || motionPreference.matches) return;
-      navigator.vibrate?.(tier === 'S' ? [24, 45, 35] : 24);
+      navigator.vibrate?.(tier === 'S' ? [115, 65, 85] : 75);
       playResultSound(tier);
       const distance = tier === 'S' ? 5 : 3;
       windowShake = document.body.animate([
