@@ -12,7 +12,7 @@
     *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}[hidden]{display:none!important}
     .wrap{width:min(940px,calc(100% - 56px));margin-inline:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{width:32px;height:32px;padding:6px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--raised);transform:rotate(-7deg)}.logo i{border-radius:2px}.logo i:nth-child(1){background:#f6828a}.logo i:nth-child(2){background:#dcfa77}.logo i:nth-child(3){background:#9ea4fe}.logo i:nth-child(4){background:#fff}.streak{display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}.streak svg{color:var(--lime)}
     .game{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 3px 0 #0006}
-    .play{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:22px;min-height:292px}.swatch{min-height:254px;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}.waiting{background-color:var(--panel);background-image:linear-gradient(#ffffff1a 1px,transparent 1px),linear-gradient(90deg,#ffffff1a 1px,transparent 1px);background-size:18px 18px}.mystery{width:86px;height:86px;border:1px dashed #77816b;border-radius:16px;background:var(--raised);display:grid;place-items:center;color:var(--lime);font:500 43px ui-monospace,monospace;transform:rotate(-8deg)}.content{padding:10px 20px 10px 0}.content h2{color:var(--ink);font-size:clamp(28px,4.4vw,43px);line-height:1;letter-spacing:-.063em;margin:0 0 12px}.content p{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 19px;max-width:34ch}.primary{display:inline-flex;align-items:center;justify-content:center;min-height:45px;border:1px solid #c7e561;border-radius:8px;background:var(--lime);color:var(--on-lime);font-size:15px;font-weight:800;padding:0 18px}.primary:hover{background:#cfee60}.primary:active{transform:translateY(1px)}.timer-row{display:flex;align-items:center;gap:12px}.timer-row progress{width:min(220px,80%);height:12px;accent-color:var(--lime)}.timer-row span{min-width:3ch;font:700 16px ui-monospace,monospace}
+    .play{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:22px;min-height:292px}.swatch{min-height:254px;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}.waiting{background-color:var(--panel);background-image:linear-gradient(#ffffff1a 1px,transparent 1px),linear-gradient(90deg,#ffffff1a 1px,transparent 1px);background-size:18px 18px}.mystery{width:86px;height:86px;border:1px dashed #77816b;border-radius:16px;background:var(--raised);display:grid;place-items:center;color:var(--lime);font:500 43px ui-monospace,monospace;transform:rotate(-8deg)}.content{padding:10px 20px 10px 0}.content h2{color:var(--ink);font-size:clamp(28px,4.4vw,43px);line-height:1;letter-spacing:-.063em;margin:0 0 12px}.content p{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 19px;max-width:34ch}.primary{display:inline-flex;align-items:center;justify-content:center;min-height:45px;border:1px solid #c7e561;border-radius:8px;background:var(--lime);color:var(--on-lime);font-size:15px;font-weight:800;padding:0 18px}.primary:hover{background:#cfee60}.primary:active{transform:translateY(1px)}.timer-row{display:flex;align-items:center;gap:12px}.timer-row progress{width:min(220px,80%);height:18px;accent-color:var(--lime)}.timer-row span{min-width:3ch;font:700 16px ui-monospace,monospace}
     .channels{display:grid;gap:12px;margin-bottom:16px}.channel{display:grid;grid-template-columns:65px 1fr 37px;align-items:center;gap:10px;font-size:14px;font-weight:700}.channel output{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.channel input{margin:0;width:100%;min-height:22px;appearance:none;background:transparent;cursor:pointer}.channel input::-webkit-slider-runnable-track{background:var(--track);height:8px;border-radius:10px;border:1px solid #777}.channel input::-moz-range-track{background:var(--track);height:7px;border-radius:10px;border:1px solid #777}.channel input::-webkit-slider-thumb{appearance:none;background:var(--ink);border:2px solid #171b16;width:19px;height:19px;border-radius:50%;margin-top:-6px}.channel input::-moz-range-thumb{background:var(--ink);border:2px solid #171b16;width:15px;height:15px;border-radius:50%}.swatch-label{position:absolute;bottom:12px;left:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:700 13px ui-monospace,monospace}.comparison{grid-template-columns:repeat(2,minmax(0,1fr));place-items:stretch;gap:6px;padding:6px}.sample{position:relative;min-width:0;border-radius:10px}.score{display:flex;align-items:center;gap:12px;margin:0 0 10px}.score strong{font-size:clamp(42px,7vw,66px);letter-spacing:-.09em;line-height:1}.score small{font-size:17px;color:var(--muted);margin-left:4px}.tier{background:#202919;color:var(--lime);border:1px solid #536441;border-radius:7px;padding:6px 9px;font-weight:800;white-space:nowrap}.values{font:14px/1.6 ui-monospace,monospace!important;max-width:none!important}.values span{display:block}
     .header-actions{display:flex;align-items:center;gap:9px}.help-button{display:grid;place-items:center;width:37px;height:37px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:19px;font-weight:800}.help-button:hover{border-color:var(--lime);color:var(--lime)}
     .help-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised);color:var(--ink)}.help-dialog::backdrop{background:#000b}.help-dialog h2{margin:0 0 12px;font-size:28px;letter-spacing:-.02em}.help-dialog ol{margin:0;padding-left:23px;line-height:1.55}.help-dialog li+li{margin-top:7px}.help-dialog p{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0}.help-dialog form{margin-top:18px}
@@ -126,7 +126,7 @@
     .streak-summary strong { font-size: clamp(24px, 6dvh, 44px); line-height: 1; }
     .tier-chart { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3px, 1dvh, 8px); }
     .tier-chart li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-    .tier-track { display: block; background: var(--panel); height: clamp(6px, 2dvh, 14px); border-radius: 999px; overflow: hidden; }
+    .tier-track { display: block; background: var(--panel); height: clamp(10px, 2.5dvh, 18px); border-radius: 999px; overflow: hidden; }
     .tier-bar { display: block; height: 100%; background: var(--lime); border-radius: inherit; }
     .tier-count { text-align: right; min-width: 2ch; font-variant-numeric: tabular-nums; }
     #history-dialog { overflow: auto; }
@@ -213,9 +213,268 @@
     @media (max-height: 400px) {
       #share-message { font-size: 14px; }
     }
+    #results {
+      position: relative;
+      --stroke: 650ms;
+      --guess-at: 690ms;
+      --score-at: 1410ms;
+      --stamp-at: 1610ms;
+      --details-at: 2280ms;
+    }
+    #results[data-tier="A"] { --details-at: 2440ms; }
+    #results[data-tier="S"] {
+      --stroke: 1120ms;
+      --guess-at: 1170ms;
+      --score-at: 2360ms;
+      --stamp-at: 2640ms;
+      --details-at: 4680ms;
+    }
+    #results .sample { background: var(--raised); overflow: hidden; --paint-at: 0ms; }
+    #guess-result.sample { --paint-at: var(--guess-at); }
+    #results .sample::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--paint-color);
+    }
+    #results.revealing .sample::before {
+      animation: paint-swatch var(--stroke) cubic-bezier(.35,.12,.36,1) var(--paint-at) both;
+    }
+    #results .result-swatch-label {
+      z-index: 2;
+      left: clamp(5px, 1.4vmin, 16px);
+      bottom: clamp(5px, 1.4vmin, 16px);
+      max-width: calc(100% - 10px);
+      display: grid;
+      padding: 0;
+      font: 750 clamp(13px, 2.1vmin, 20px)/1.2 system-ui, sans-serif;
+    }
+    .swatch-name, .swatch-painting {
+      grid-area: 1 / 1;
+      padding: .45em .62em;
+      align-self: center;
+    }
+    .swatch-painting {
+      position: relative;
+      align-self: stretch;
+      border-radius: inherit;
+      background: var(--lime);
+      color: var(--on-lime);
+      opacity: 0;
+    }
+    #guess-result .swatch-painting {
+      font-size: 1.18em;
+      white-space: normal;
+    }
+    .swatch-painting::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: .6em;
+      right: .6em;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    #results.revealing .swatch-name {
+      animation: hide-swatch-name var(--stroke) steps(1, end) var(--paint-at) forwards;
+    }
+    #results.revealing .swatch-painting {
+      animation: show-painting-label var(--stroke) steps(1, end) var(--paint-at) forwards;
+    }
+    #results.revealing .swatch-painting::after {
+      animation: painting-progress var(--stroke) linear var(--paint-at) forwards;
+    }
+    @keyframes hide-swatch-name { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes show-painting-label { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes painting-progress { to { transform: scaleX(1); } }
+    .paintbrush {
+      display: none;
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 50%;
+      width: clamp(44px, 15vmin, 135px);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px #0009);
+    }
+    #guess-result .paintbrush { width: clamp(54px, 18vmin, 160px); }
+    #results.revealing .paintbrush {
+      display: block;
+      animation: move-paintbrush var(--stroke) cubic-bezier(.35,.12,.36,1) var(--paint-at) both;
+    }
+    #results.revealing .score > div {
+      animation: reveal-result-details 170ms ease-out var(--score-at) both;
+    }
+    #results .tier {
+      position: relative;
+      padding: .15em .35em;
+      border: 2px solid currentColor;
+      font-size: clamp(22px, 4vmin, 46px);
+      transform: rotate(-6deg);
+    }
+    #results[data-tier="S"] .tier, #center-stamp { background: #30371b; box-shadow: 0 0 20px #dcfa7744; }
+    #results[data-tier="A"] .tier { box-shadow: 0 0 12px #dcfa7730; }
+    #results.revealing .tier { animation: stamp-result 570ms cubic-bezier(.34,.06,.44,1) var(--stamp-at) both; }
+    #results.revealing[data-tier="S"] .tier { visibility: hidden; animation: none; }
+    #results.revealing[data-tier="S"].stamp-docked .tier { visibility: visible; }
+    #celebration-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #center-stamp {
+      position: fixed;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      z-index: 1;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--lime);
+      border: 3px solid currentColor;
+      border-radius: 14px;
+      padding: .16em .35em;
+      box-shadow: 0 0 22px #dcfa7755, 0 0 55px var(--party-color);
+    }
+    #party-pieces { position: absolute; inset: 0; }
+    .confetti, .balloon {
+      position: absolute;
+      left: var(--x);
+      background-color: var(--party-color);
+      box-shadow: inset 0 0 0 1px #ffffff68, 0 1px 3px #0009;
+    }
+    .confetti {
+      top: -24px;
+      width: var(--size);
+      height: calc(var(--size) * 1.7);
+      border-radius: 2px;
+      animation: confetti-fall var(--flight) ease-in var(--delay) both;
+    }
+    .balloon {
+      bottom: -135px;
+      width: var(--size);
+      aspect-ratio: .78;
+      border-radius: 50%;
+      background-image: radial-gradient(ellipse at 28% 25%, #ffffffab 0%, #ffffff26 24%, transparent 45%);
+      animation: balloon-rise var(--flight) ease-out var(--delay) both;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 98%;
+      left: 50%;
+      width: 10px;
+      height: 29px;
+      border-left: 1px solid #ffffffb0;
+      border-radius: 50%;
+      transform: rotate(-12deg);
+    }
+    #results.revealing #result-details {
+      animation: reveal-result-details 220ms ease-out var(--details-at) both;
+    }
+    #results .result-feedback, #results .daily-return { max-width: none; }
+    #results .result-feedback { margin: 0 0 5px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+    #result-details > .game-actions { margin-block-start: clamp(9px, 2.3vmin, 22px); }
+    .feedback-tip {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: .2em 0 .2em .45em;
+      padding: .32em .7em;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--raised);
+      color: var(--lime);
+      font-size: .88em;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .feedback-tip:hover { border-color: var(--lime); }
+    #picker-tip-dialog { overflow: auto; }
+    #picker-tip-dialog > .game-actions { margin-top: 16px; }
+    #results .daily-return { color: var(--lime); margin: 0 0 10px; }
+    #skip-result { display: none; position: absolute; z-index: 2; top: 12px; right: 12px; }
+    #results.revealing #skip-result { display: inline-flex; }
+    .result-sound { display: inline-flex; align-items: center; gap: 6px; }
+    .result-sound input { accent-color: var(--lime); }
+    .channel input { min-height: 28px; }
+    .channel input::-webkit-slider-runnable-track { height: 14px; }
+    .channel input::-moz-range-track { height: 14px; }
+    .channel input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -6px; }
+    .channel input::-moz-range-thumb { width: 20px; height: 20px; }
+    @keyframes paint-swatch {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes move-paintbrush {
+      0% { top: 0; transform: translate(-50%, -72%) rotate(-6deg); opacity: 0; }
+      8% { opacity: 1; }
+      48% { transform: translate(-50%, -72%) rotate(5deg); }
+      91% { opacity: 1; }
+      100% { top: 100%; transform: translate(-50%, -72%) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes stamp-result {
+      0% { visibility: hidden; opacity: 0; transform: scale(1.9) rotate(-17deg); }
+      66% { visibility: visible; opacity: 1; transform: scale(.92) rotate(-6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate3d(0, -6vh, 0) rotate(0); opacity: 1; }
+      84% { opacity: 1; }
+      100% { transform: translate3d(var(--drift), calc(100dvh + 42px), 0) rotate(var(--turn)); opacity: 0; }
+    }
+    @keyframes balloon-rise {
+      0% { transform: translate3d(0, 0, 0) rotate(-9deg); opacity: 1; }
+      86% { opacity: 1; }
+      100% { transform: translate3d(var(--drift), calc(-100dvh - 150px), 0) rotate(12deg); opacity: 0; }
+    }
+    @keyframes reveal-result-details {
+      from { visibility: hidden; opacity: 0; }
+      to { visibility: visible; opacity: 1; }
+    }
+    @media (max-height: 450px) {
+      #results .result-feedback, #results .daily-return { font-size: 13px; margin-bottom: 3px; }
+      #results .values { margin-block: .3em; }
+    }
+    @media (max-height: 350px) and (orientation: landscape) {
+      #results { grid-template-columns: minmax(0, 1fr) minmax(min(65%, 272px), 1.15fr); }
+      #results .content h2 { margin-bottom: 4px; }
+      #results .result-feedback { line-height: 1.25; }
+      #result-details > .game-actions { margin-block-start: 6px; gap: 6px; }
+    }
+    @media (max-height: 300px) and (orientation: landscape) {
+      #results .content { max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+      #results .score strong { font-size: 32px; }
+      #results .values { font-size: 12px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #celebration-layer { display: none; }
+      #results.revealing *, #results.revealing .sample::before,
+      #results.revealing .swatch-painting::after { animation: none; }
+    }
   </style>
 </head>
 <body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="paintbrush-art" viewBox="0 0 120 110">
+      <path d="M49 56V17a11 11 0 0 1 22 0v39z" fill="#bd754c" stroke="#643c25" stroke-width="2"/>
+      <path d="M54 45V17a6 6 0 0 1 4-6" fill="none" stroke="#f0b380" stroke-width="3" stroke-linecap="round"/>
+      <rect x="10" y="51" width="100" height="21" rx="4" fill="#d7dce1" stroke="#6a7179" stroke-width="2"/>
+      <path d="M14 62h92" stroke="#aeb7be" stroke-width="4"/>
+      <path d="M14 72h92l-4 21-10 4-11-3-9 5-8-4-9 3-9-3-10 3-9-4-9 2z" fill="var(--paint-color)"/>
+      <path d="M21 76l3 13m10-13 1 12m12-12 1 12m13-12v13m13-13-1 12m13-12-1 12m13-12-2 12" stroke="#ffffff80" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
   <header class="top"><div class="wrap">
     <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Huemori</h1></div>
     <div class="header-actions">
@@ -271,11 +530,31 @@
         </div>
       </form>
       <div class="play" id="results" hidden>
-        <div class="swatch comparison"><div class="sample" id="actual-result"><span class="swatch-label">Target</span></div><div class="sample" id="guess-result"><span class="swatch-label">Your guess</span></div></div>
-        <div class="content"><h2 tabindex="-1" id="result-title">Your result</h2><div class="score"><div><strong id="points"></strong><small>/ 100</small></div><span class="tier" id="tier"></span></div><p class="values"><span id="actual-values"></span><span id="guess-values"></span></p><div class="game-actions"><button type="button" class="primary" id="again">Play practice</button><button type="button" class="secondary" id="share-result" hidden>Share result</button><button type="button" class="secondary" id="back">Back to modes</button></div></div>
+        <button type="button" class="secondary" id="skip-result">Skip animation</button>
+        <div class="swatch comparison"><div class="sample" id="actual-result"><span class="swatch-label result-swatch-label"><span class="swatch-name">Original color</span><span class="swatch-painting" aria-hidden="true">Painting original</span></span><svg class="paintbrush" aria-hidden="true" viewBox="0 0 120 110"><use href="#paintbrush-art"></use></svg></div><div class="sample" id="guess-result"><span class="swatch-label result-swatch-label"><span class="swatch-name">Your guess</span><span class="swatch-painting" aria-hidden="true">Painting your guess</span></span><svg class="paintbrush" aria-hidden="true" viewBox="0 0 120 110"><use href="#paintbrush-art"></use></svg></div></div>
+        <div class="content">
+          <h2 tabindex="-1" id="result-title">Your result</h2>
+          <div class="score"><div id="result-score"><strong id="points"></strong><small>/ 100</small></div><span class="tier" id="tier"></span></div>
+          <div id="result-details">
+            <p class="values"><span id="actual-values"></span><span id="guess-values"></span></p>
+            <p class="result-feedback"><span id="result-feedback"></span>
+              <button type="button" class="feedback-tip" id="picker-tip-button" aria-haspopup="dialog" hidden>Show me how</button>
+            </p>
+            <p class="daily-return" id="daily-return" hidden></p>
+            <div class="game-actions">
+              <button type="button" class="primary" id="again">Play practice</button>
+              <button type="button" class="secondary" id="share-result" hidden>Share result</button>
+              <button type="button" class="secondary" id="back">Back to modes</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+  <div id="celebration-layer" aria-hidden="true" hidden>
+    <div id="party-pieces"></div>
+    <span id="center-stamp" hidden>Tier S</span>
+  </div>
   <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
     <ol>
@@ -286,7 +565,23 @@
     <p><strong>Daily puzzle.</strong> Everyone gets the same color. You get one try each day. Play every day to keep your streak going.</p>
     <p><strong>Practice.</strong> Play as many times as you like.</p>
     <p id="storage-note">This browser saves your scores and streak.</p>
+    <label class="result-sound"><input type="checkbox" id="result-sound"> Result sound</label>
     <form method="dialog"><button class="primary" autofocus>Got it</button></form>
+  </dialog>
+  <dialog class="help-dialog" id="picker-tip-dialog" aria-labelledby="picker-tip-title">
+    <div class="dialog-heading">
+      <h2 id="picker-tip-title">How to use the color picker</h2>
+      <form method="dialog"><button class="help-button" aria-label="Close color picker guide">&times;</button></form>
+    </div>
+    <ol>
+      <li>In <strong>Color input</strong>, choose <strong>Color picker</strong>.</li>
+      <li>Move the rainbow slider to pick a color family, like blue or green.</li>
+      <li>Drag in the color box. Move up for lighter, down for darker, and right for a stronger color.</li>
+      <li>Watch your guess change, then tap <strong>Submit guess</strong> when you're happy with it.</li>
+    </ol>
+    <div class="game-actions">
+      <button type="button" class="primary" id="practice-with-picker">Try it in practice</button>
+    </div>
   </dialog>
   <dialog class="help-dialog" id="history-dialog" aria-labelledby="history-title">
     <div class="dialog-heading">
@@ -471,10 +766,12 @@
       byId('daily-start').textContent = daily?.result ? 'View daily result' : daily ? 'Resume daily puzzle' : 'Play daily puzzle';
       const count = showStreak(day);
       if (byId('history-dialog').open) renderHistory();
+      updateDailyReturn();
       return count;
     }
 
     function showStage(next, titleId) {
+      if (stage === 'results' && next !== 'results') clearResultEffects();
       stage = next;
       for (const name of stages) byId(name).hidden = name !== next;
       byId(titleId).focus();
@@ -606,6 +903,11 @@
         const saved = scores.daily[day];
         round = {mode: 'daily', day, target: dailyColor(day)};
         if (saved?.result) {
+          if (!saved.result.feedback) {
+            const tier = tierFor(displayScore(saved.result, round.target));
+            saved.result.feedback = chooseFeedback(tier, round);
+            saveScores();
+          }
           showResult(saved.result);
         } else if (saved) {
           startMix();
@@ -632,27 +934,453 @@
       return `Check out my Huemori score! 🎨\n\nDaily puzzle: ${date}\nI scored ${score}/100 (Tier ${tierFor(score)})\n\nCan you get closer?\nhttps://huemori.quaintnorth1.chatgpt.site/`;
     }
 
-    function showResult(result) {
+    const resultFeedback = {
+      S: [
+        "Almost twins.",
+        "I had to look twice.",
+        "That color stuck with you.",
+        "You matched the mood and the shade.",
+        "Frame that one.",
+        "Your memory was sharp today.",
+        "That's a keeper.",
+        "You caught the tiniest details.",
+        "The original has a twin.",
+        "That match deserves a second look.",
+        "You made it look easy.",
+        "Straight out of the same paint pot.",
+        "What a match.",
+        "You remembered that shade beautifully.",
+        "Hard to tell them apart.",
+        "Your brush found just the right color.",
+        "I'd hang these side by side.",
+        "You nailed the first impression.",
+        "That color barely changed in your memory.",
+        "You could fool my eyes with that one.",
+        "That shade looks right at home.",
+        "Look at those two together.",
+        "You remembered more than the hue.",
+        "That's a gorgeous match.",
+        "The little things lined up.",
+        "You painted what you saw.",
+        "I could swap those swatches.",
+        "Give your memory a round of applause.",
+        "That guess belongs next to the original.",
+        "You made the color come back.",
+        "That's an eye for detail.",
+        "You earned that stamp.",
+      ],
+      A: [
+        "So close.",
+        "I'd use that as a paint sample.",
+        "Your memory held on to the important bits.",
+        "Put those side by side. That's close.",
+        "The original had a little head start.",
+        "You caught the feel of the color.",
+        "Just a little fine-tuning away.",
+        "Your first impression served you well.",
+        "You brought back almost all of it.",
+        "That guess fits right beside the original.",
+        "One small adjustment might have done it.",
+        "The big details are all there.",
+        "Your brush went to the right place.",
+        "An impressive memory for a quick look.",
+        "That would've been a tough call without the reveal.",
+        "Look how little daylight there is between them.",
+        "That's a match you can feel good about.",
+        "The color stayed with you.",
+        "You got the character of that shade.",
+        "Only the little details wandered.",
+        "You got close with five seconds to look.",
+        "That guess plays well with the original.",
+        "You remembered the shade remarkably well.",
+        "Close enough to make me squint.",
+        "You captured what made that color stand out.",
+        "A little more time and who knows.",
+        "The two swatches tell a similar story.",
+        "You nearly mixed the same paint.",
+        "That was a sharp guess.",
+        "The reveal barely surprised me.",
+        "Your memory picked up on the subtle stuff.",
+        "That's a fine bit of color matching.",
+      ],
+      B: [
+        "Good eye. The reveal shows where to fine-tune.",
+        "You remembered a lot in five seconds.",
+        "There's plenty to like about that guess.",
+        "Try comparing the two swatches from a step back.",
+        "You had a good first instinct.",
+        "The reveal is where you learn the little differences.",
+        "Hold on to what worked in that guess.",
+        "You gave yourself something good to build on.",
+        "Your memory caught the overall look.",
+        "See which swatch grabs your eye first.",
+        "That guess has the right idea.",
+        "You made a solid call with a quick glance.",
+        "Try remembering one detail alongside the color.",
+        "You have a good starting point for your next round.",
+        "There was a lot to remember, and you caught a good bit.",
+        "Take a second to enjoy the comparison.",
+        "You can see the pieces you got right.",
+        "The two colors make a useful comparison.",
+        "Your first impression took you a long way.",
+        "Notice which detail slipped while you were mixing.",
+        "That was a good read on a tricky swatch.",
+        "Try getting the brightness in place first next time.",
+        "It's satisfying seeing what your memory kept.",
+        "You remembered enough to make that color feel familiar.",
+        "One more look at the reveal can teach you plenty.",
+        "That's a good guess to learn from.",
+        "Try the picker next time if the sliders felt fiddly.",
+        "You got somewhere good with a very short look.",
+        "Your guess made the reveal interesting.",
+        "Keep trusting that eye.",
+        "Try saying the color to yourself next time.",
+        "Good work. The next color brings a fresh challenge.",
+      ],
+      C: [
+        "That one had a few details to catch.",
+        "The reveal makes it easier to see what slipped.",
+        "Take a look at which one feels lighter.",
+        "Five seconds can go quickly.",
+        "Try mixing the color in your head before it disappears.",
+        "You have a useful comparison for next time.",
+        "Give yourself credit for taking a guess.",
+        "Some shades are easier to name than to remember.",
+        "See if one of these looks more vivid to you.",
+        "The next swatch might play to your strengths.",
+        "Your brain had a lot to keep track of.",
+        "A round of Practice is a good way to get a feel for it.",
+        "Pick one slider to work on first next time.",
+        "Try saying the shade out loud while you see it.",
+        "Color memory is its own little skill.",
+        "Look for the biggest difference between these two.",
+        "Try remembering whether it felt bright or muted.",
+        "That guess gives you something concrete to learn from.",
+        "See what changes if you look at the pair from farther back.",
+        "Some colors are surprisingly slippery.",
+        "See if the color picker feels more natural to you.",
+        "Next time, give the color a nickname.",
+        "Take a moment with the two swatches.",
+        "The reveal is the best part of a difficult round.",
+        "Try imagining an object in the target shade.",
+        "You've got another shot at a fresh color tomorrow.",
+        "Every pair tells you something about what you notice.",
+        "Look at the difference before you start another round.",
+        "One swatch, five seconds, lots of little details.",
+        "Focus on one thing you remember well.",
+        "That was a useful round.",
+        "Keep the part of your guess that felt right.",
+      ],
+      D: [
+        "That was a tricky shade to pin down.",
+        "Tomorrow brings a different color to try.",
+        "Try saying a color name before the swatch goes away.",
+        "Look at how different the two feel side by side.",
+        "The color picker might make the next round easier.",
+        "See if you can spot the biggest difference.",
+        "Five seconds is a short look.",
+        "Try a practice round at your own pace.",
+        "Some shades have a way of slipping away.",
+        "You can start with the broad color, then adjust.",
+        "Try remembering light or dark first.",
+        "This one put your memory to work.",
+        "The reveal gives you a fresh way to look at it.",
+        "Look at the original again. What stands out now?",
+        "Keep one thing in mind for the next color.",
+        "Try associating it with something in the room.",
+        "Your eyes get another challenge next time.",
+        "The next round starts with a clean palette.",
+        "Some colors are much easier to spot than to mix.",
+        "See whether brightness or hue catches your eye first.",
+        "You can try a different way of entering the color.",
+        "Turn the next color into a quick mental picture.",
+        "Try a little practice and see what clicks.",
+        "Take a breath and look at the pair again.",
+        "Even a hard swatch makes good practice.",
+        "This was a tough one to hold in your head.",
+        "Pick one thing the original reminded you of.",
+        "Give the next shade a nickname when it appears.",
+        "Tomorrow's color could be more your thing.",
+        "Hold the next swatch in mind for one extra beat.",
+        "The difference is clearer with both on screen.",
+        "Another color is waiting in Practice.",
+      ],
+      F: [
+        "That one got away. Tomorrow's a fresh color.",
+        "Practice is here if you want another go.",
+        "Some colors vanish from memory in a blink.",
+        "Take a guess again whenever you feel like it.",
+        "Give the next color a quick nickname.",
+        "Start fresh with another swatch.",
+        "Try remembering whether the color looked light or dark.",
+        "The next round gets a clean palette.",
+        "The two swatches make the difference easy to see.",
+        "You gave it a go. That's how you get a feel for it.",
+        "Try the color picker if the sliders felt awkward.",
+        "See what you notice first about the original now.",
+        "This was a tough one. Another color might click.",
+        "Try thinking of an object with that color.",
+        "Take a look at the original before moving on.",
+        "Colors can be easier to recognize than to recreate.",
+        "Use the reveal to pick one thing to remember next time.",
+        "Your next guess starts from scratch.",
+        "Five seconds and a lot of possible colors.",
+        "A little practice can make the controls feel easier.",
+        "Try locking in the main color before tweaking the shade.",
+        "There's always another swatch in Practice.",
+        "Try naming the color the moment you see it.",
+        "Tomorrow's puzzle is a fresh chance.",
+        "This guess took its own direction.",
+        "See whether the target looks brighter or more muted.",
+        "Try one small adjustment at a time next round.",
+        "Give your eyes a fresh swatch when you're ready.",
+        "Every round is a chance to notice something new.",
+        "That color was a handful.",
+        "Let the reveal guide your next round.",
+        "You showed up for the color. Come see the next one.",
+      ],
+    };
+
+    const resultPanel = byId('results');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const soundControl = byId('result-sound');
+    const soundKey = 'chroma-recall:result-sound:v1';
+    let soundContext;
+
+    try { soundControl.checked = localStorage.getItem(soundKey) === 'on'; }
+    catch { /* Sound is optional. */ }
+
+    soundControl.addEventListener('change', () => {
+      try { localStorage.setItem(soundKey, soundControl.checked ? 'on' : 'off'); }
+      catch { /* Keep the current setting for this tab. */ }
+    });
+
+    function prepareResultSound() {
+      if (!soundControl.checked || !window.AudioContext) return;
+      try {
+        soundContext ??= new AudioContext();
+        void soundContext.resume().catch(() => {});
+      } catch { /* The result can still be shown without sound. */ }
+    }
+
+    function playResultSound(tier) {
+      if (!soundControl.checked || soundContext?.state !== 'running') return;
+      const notes = tier === 'S' ? [660, 880] : tier === 'A' ? [660] : [440];
+      notes.forEach((frequency, index) => {
+        const time = soundContext.currentTime + index * .11;
+        const tone = soundContext.createOscillator();
+        const level = soundContext.createGain();
+        tone.type = 'sine';
+        tone.frequency.value = frequency;
+        level.gain.setValueAtTime(.001, time);
+        level.gain.exponentialRampToValueAtTime(.08, time + .012);
+        level.gain.exponentialRampToValueAtTime(.001, time + .19);
+        tone.connect(level).connect(soundContext.destination);
+        tone.start(time);
+        tone.stop(time + .2);
+      });
+    }
+
+    function chooseFeedback(tier, attempt) {
+      const recent = new Set();
+      if (attempt.mode === 'daily') {
+        for (let day = attempt.day - 31; day <= attempt.day + 31; day++) {
+          if (day === attempt.day) continue;
+          const prior = scores.daily[day]?.result?.feedback;
+          if (prior?.tier === tier) recent.add(prior.index);
+        }
+      } else {
+        for (let index = scores.practice.length - 1; index >= 0 && recent.size < 31; index--) {
+          const prior = scores.practice[index].feedback;
+          if (prior?.tier === tier) recent.add(prior.index);
+        }
+      }
+
+      const lines = resultFeedback[tier];
+      const available = lines.map((_, index) => index).filter(index => !recent.has(index));
+      const pool = available.length ? available : lines.map((_, index) => index);
+      return {tier, index: pool[Math.floor(Math.random() * pool.length)]};
+    }
+
+    function updateDailyReturn() {
+      if (stage !== 'results' || round.mode !== 'daily') return;
+      const day = utcDay();
+      const streak = showStreak(day);
+      const nextDay = round.day < day && !scores.daily[day]?.result ? day : day + 1;
+      const next = new Date(nextDay * dayMs);
+      const time = new Intl.DateTimeFormat(undefined, {hour: 'numeric', minute: '2-digit'}).format(next);
+      const localTomorrow = new Date();
+      localTomorrow.setDate(localTomorrow.getDate() + 1);
+      const when = nextDay === day ? 'New color available'
+        : next.toDateString() === localTomorrow.toDateString() ? `New color tomorrow at ${time}`
+        : `New color at ${time}`;
+      byId('daily-return').textContent = `${streak}-day streak · ${when}`;
+    }
+
+    const effectsLayer = byId('celebration-layer');
+    const centerStamp = byId('center-stamp');
+    const partyPieces = byId('party-pieces');
+    let stampMotion;
+    let windowShake;
+    let impactTimer;
+    let partyTimer;
+
+    function clearResultEffects() {
+      clearTimeout(impactTimer);
+      clearTimeout(partyTimer);
+      stampMotion?.cancel();
+      windowShake?.cancel();
+      centerStamp.hidden = true;
+      effectsLayer.hidden = true;
+      partyPieces.replaceChildren();
+    }
+
+    function stampImpact(tier) {
+      if (!resultPanel.classList.contains('revealing') || motionPreference.matches) return;
+      navigator.vibrate?.(tier === 'S' ? [24, 45, 35] : 24);
+      playResultSound(tier);
+      const distance = tier === 'S' ? 5 : 3;
+      windowShake = document.body.animate([
+        {transform: 'translate(0, 0)'},
+        {transform: `translate(${-distance}px, ${distance / 2}px)`},
+        {transform: `translate(${distance}px, ${-distance / 2}px)`},
+        {transform: `translate(${-distance / 2}px, 1px)`},
+        {transform: 'translate(0, 0)'},
+      ], {duration: 245, easing: 'ease-out'});
+    }
+
+    function launchParty() {
+      const pieces = document.createDocumentFragment();
+      let celebrationTime = 0;
+      const addPieces = (kind, count) => {
+        for (let index = 0; index < count; index++) {
+          const balloon = kind === 'balloon';
+          const piece = document.createElement('span');
+          piece.className = kind;
+          piece.style.setProperty('--x', `${(index + Math.random()) / count * 96 + 2}%`);
+          piece.style.setProperty('--size', `${balloon ? 30 + Math.random() * 42 : 6 + Math.random() * 7}px`);
+          const delay = Math.random() * (balloon ? 900 : 1450);
+          const flight = balloon ? 3350 + Math.random() * 1300 : 2450 + Math.random() * 1520;
+          piece.style.setProperty('--delay', `${delay}ms`);
+          piece.style.setProperty('--flight', `${flight}ms`);
+          celebrationTime = Math.max(celebrationTime, delay + flight);
+          piece.style.setProperty('--drift', `${(Math.random() - .5) * 144}px`);
+          piece.style.setProperty('--turn', `${(Math.random() - .5) * 1400}deg`);
+          pieces.append(piece);
+        }
+      };
+      addPieces('confetti', 84);
+      addPieces('balloon', 14);
+      partyPieces.replaceChildren(pieces);
+      partyTimer = setTimeout(clearResultEffects, Math.ceil(celebrationTime) + 50);
+    }
+
+    async function animateCenterStamp() {
+      effectsLayer.hidden = false;
+      centerStamp.hidden = false;
+      const tierBadge = byId('tier');
+      const visual = getComputedStyle(tierBadge);
+      centerStamp.style.fontSize = visual.fontSize;
+      centerStamp.style.borderWidth = visual.borderWidth;
+      centerStamp.style.borderRadius = visual.borderRadius;
+      centerStamp.style.fontWeight = visual.fontWeight;
+      const large = Math.min(innerWidth * .76 / centerStamp.offsetWidth,
+        innerHeight * .43 / centerStamp.offsetHeight, 6);
+      const settled = `translate(-50%, -50%) rotate(-6deg) scale(${large})`;
+      const delay = parseFloat(getComputedStyle(resultPanel).getPropertyValue('--stamp-at'))
+        - parseFloat(getComputedStyle(resultPanel).getPropertyValue('--score-at'));
+      stampMotion = centerStamp.animate([
+        {transform: `translate(-50%, -50%) rotate(-20deg) scale(${large * 1.5})`, opacity: 0},
+        {transform: `translate(-50%, -50%) rotate(-9deg) scale(${large * .94})`, opacity: 1, offset: .78},
+        {transform: settled, opacity: 1},
+      ], {delay, duration: 630, easing: 'cubic-bezier(.3,.08,.5,1)', fill: 'both'});
+      try {
+        await stampMotion.finished;
+        stampImpact('S');
+        launchParty();
+        const target = tierBadge.getBoundingClientRect();
+        const x = target.left + target.width / 2 - innerWidth / 2;
+        const y = target.top + target.height / 2 - innerHeight / 2;
+        const landed = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(-6deg) scale(1)`;
+        const entrance = stampMotion;
+        stampMotion = centerStamp.animate([
+          {transform: settled, opacity: 1},
+          {transform: landed, opacity: 1},
+        ], {duration: 580, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both'});
+        entrance.cancel();
+        await stampMotion.finished;
+        resultPanel.classList.add('stamp-docked');
+        centerStamp.hidden = true;
+        stampMotion.cancel();
+      } catch {
+        // Skipping the reveal or changing motion settings cancels the stamp.
+      }
+    }
+
+    function finishResultReveal() {
+      if (!resultPanel.classList.contains('revealing')) return;
+      const skipWasFocused = document.activeElement === byId('skip-result');
+      resultPanel.classList.remove('revealing');
+      if (skipWasFocused) (round.mode === 'daily' ? byId('share-result') : byId('again')).focus();
+    }
+
+    byId('skip-result').addEventListener('click', () => {
+      clearResultEffects();
+      finishResultReveal();
+    });
+    motionPreference.addEventListener('change', event => {
+      if (event.matches) {
+        clearResultEffects();
+        finishResultReveal();
+      }
+    });
+    byId('result-details').addEventListener('animationend', event => {
+      if (event.animationName === 'reveal-result-details') finishResultReveal();
+    });
+    byId('tier').addEventListener('animationstart', event => {
+      if (event.animationName !== 'stamp-result') return;
+      impactTimer = setTimeout(() => stampImpact(resultPanel.dataset.tier), 375);
+    });
+    byId('result-score').addEventListener('animationstart', event => {
+      if (event.animationName === 'reveal-result-details' && resultPanel.dataset.tier === 'S') {
+        void animateCenterStamp();
+      }
+    });
+
+    function showResult(result, animate = false) {
       const score = displayScore(result, round.target);
       const actual = rgb(round.target);
       const guessed = rgb(result.guess);
-      byId('actual-result').style.backgroundColor = actual;
-      byId('guess-result').style.backgroundColor = guessed;
+      const tier = tierFor(score);
+      clearResultEffects();
+      resultPanel.classList.remove('stamp-docked');
+      resultPanel.dataset.tier = tier;
+      resultPanel.style.setProperty('--paint-color', actual);
+      effectsLayer.style.setProperty('--party-color', actual);
+      byId('guess-result').style.setProperty('--paint-color', guessed);
       byId('actual-values').textContent = `Target: ${actual}`;
       byId('guess-values').textContent = `Your guess: ${guessed}`;
       byId('points').textContent = score;
-      byId('tier').textContent = `Tier ${tierFor(score)}`;
+      byId('tier').textContent = `Tier ${tier}`;
       byId('result-title').textContent = round.mode === 'daily' ? 'Daily result' : 'Practice result';
       byId('again').textContent = round.mode === 'daily' ? 'Play practice' : 'Practice again';
       const isDaily = round.mode === 'daily';
       byId('share-result').hidden = !isDaily;
       byId('share-message').value = isDaily ? dailyShareMessage(round.day, score) : '';
+      const feedback = result.feedback;
+      const message = resultFeedback[feedback?.tier]?.[feedback?.index] ?? resultFeedback[tier][0];
+      byId('result-feedback').textContent = message;
+      byId('picker-tip-button').hidden = !message.toLowerCase().includes('color picker');
+      byId('daily-return').hidden = !isDaily;
+      resultPanel.classList.toggle('revealing', animate && !motionPreference.matches);
       showStage('results', 'result-title');
+      updateDailyReturn();
     }
 
     function submitGuess(event) {
       event.preventDefault();
       if (stage !== 'mix') return;
+      prepareResultSound();
       const attempt = round;
       const guess = [...guessColor];
       withScores(() => {
@@ -664,13 +1392,13 @@
             showResult(existing);
             return;
           }
-          scores.daily[round.day] = {result};
-        } else {
-          scores.practice.push(result);
         }
+        result.feedback = chooseFeedback(result.tier, round);
+        if (round.mode === 'daily') scores.daily[round.day] = {result};
+        else scores.practice.push(result);
         saveScores();
         refresh();
-        showResult(result);
+        showResult(result, true);
       });
     }
 
@@ -715,6 +1443,13 @@
     byId('back').addEventListener('click', () => {
       refresh();
       showStage('ready', 'ready-title');
+    });
+    const pickerTipDialog = byId('picker-tip-dialog');
+    byId('picker-tip-button').addEventListener('click', () => pickerTipDialog.showModal());
+    byId('practice-with-picker').addEventListener('click', () => {
+      pickerTipDialog.close();
+      setInputMode('picker');
+      startPractice();
     });
     const shareDialog = byId('share-dialog');
     const shareMessage = byId('share-message');
