@@ -247,17 +247,23 @@
       max-width: calc(100% - 10px);
       display: grid;
       padding: 0;
+      border: 0;
+      background: transparent;
       font: 750 clamp(13px, 2.1vmin, 20px)/1.2 system-ui, sans-serif;
     }
     .swatch-name, .swatch-painting {
       grid-area: 1 / 1;
       padding: .45em .62em;
-      align-self: center;
+      border: 1px solid var(--line);
+      border-radius: inherit;
+    }
+    .swatch-name {
+      align-self: end;
+      background: var(--panel);
     }
     .swatch-painting {
       position: relative;
       align-self: stretch;
-      border-radius: inherit;
       background: var(--lime);
       color: var(--on-lime);
       opacity: 0;
